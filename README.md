@@ -182,6 +182,15 @@ youlai-boot
 参考官方文档: [项目部署指南](https://www.youlai.tech/youlai-boot/5.%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2/)
 
 
+## 🧪 手动验证（商品关键字搜索）
+
+以下步骤可在服务运行后使用浏览器或 API 工具进行验证，覆盖普通列表、分页和无结果三类场景：
+
+1. **普通列表**：访问 `GET /api/shopping/goods/page?current=1&size=10`，不传 `keyword` 时应返回第一页的完整商品列表与分页信息。
+2. **关键字分页**：访问 `GET /api/shopping/goods/page?current=1&size=10&keyword=手机`，返回名称或产地包含“手机”的商品及对应的分页统计。
+3. **无结果**：访问 `GET /api/shopping/goods/page?current=1&size=10&keyword=不存在的关键字`，应得到空的 `data` 集合，`total` 为 0 且分页字段正常返回。
+
+
 ## ✅ 项目统计
 
 ![](https://repobeats.axiom.co/api/embed/544c5c0b5b3611a6c4d5ef0faa243a9066b89659.svg "Repobeats analytics image")

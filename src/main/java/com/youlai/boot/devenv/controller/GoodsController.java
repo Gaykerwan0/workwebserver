@@ -10,6 +10,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -133,14 +134,23 @@ public class GoodsController {
     }
 
     // 分页查询商品
+    @Operation(summary = "分页查询商品，支持关键字模糊查询")
     @GetMapping("/page")
     public Map<String, Object> getGoodsByPage(
             @RequestParam(defaultValue = "1") Integer current,
-            @RequestParam(defaultValue = "10") Integer size) {
+            @RequestParam(defaultValue = "10") Integer size,
+            @RequestParam(required = false) String keyword) {
         Map<String, Object> result = new HashMap<>();
         try {
             Page<Goods> page = new Page<>(current, size);
-            goodsMapper.selectPage(page, null);
+            QueryWrapper<Goods> queryWrapper = new QueryWrapper<>();
+            if (StringUtils.hasText(keyword)) {
+                queryWrapper.lambda()
+                        .like(Goods::getName, keyword)
+                        .or()
+                        .like(Goods::getMadeAddress, keyword);
+            }
+            goodsMapper.selectPage(page, queryWrapper);
             result.put("success", true);
             result.put("data", page.getRecords());
             result.put("total", page.getTotal());
