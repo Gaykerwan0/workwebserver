@@ -15,6 +15,9 @@
             u.avatar,
             u.STATUS,
             u.email,
+            u.balance,
+            u.last_consumption_time,
+            u.last_consumption_amount,
             d.NAME AS dept_name,
             GROUP_CONCAT( r.NAME ) AS roleNames,
             u.create_time
@@ -235,6 +238,9 @@
             u.avatar,
             u.STATUS,
             u.email,
+            u.balance,
+            u.last_consumption_time,
+            u.last_consumption_amount,
             d.NAME AS deptName,
             GROUP_CONCAT(r.NAME) AS roleNames,
             u.create_time

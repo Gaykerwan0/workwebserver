@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.youlai.boot.system.mapper.UserConsumptionMapper">
+
+    <select id="getUserConsumptionPage" resultType="com.youlai.boot.system.model.vo.UserConsumptionVO">
+        SELECT
+            c.id,
+            c.user_id,
+            u.username,
+            u.nickname,
+            c.consume_amount,
+            c.consume_time,
+            c.description,
+            c.balance_after
+        FROM sys_user_consumption c
+                 LEFT JOIN sys_user u ON u.id = c.user_id
+        <where>
+            <if test="query.userId != null">
+                AND c.user_id = #{query.userId}
+            </if>
+        </where>
+        ORDER BY c.consume_time DESC, c.id DESC
+    </select>
+</mapper>

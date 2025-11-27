@@ -375,6 +375,9 @@ CREATE TABLE `sys_user`  (
                              `mobile` varchar(20) COMMENT '联系方式',
                              `status` tinyint(1) DEFAULT 1 COMMENT '状态(1-正常 0-禁用)',
                              `email` varchar(128) COMMENT '用户邮箱',
+                             `balance` decimal(12,2) DEFAULT 0 COMMENT '账户余额',
+                             `last_consumption_time` datetime COMMENT '最近消费时间',
+                             `last_consumption_amount` decimal(12,2) DEFAULT 0 COMMENT '最近消费金额',
                              `create_time` datetime COMMENT '创建时间',
                              `create_by` bigint COMMENT '创建人ID',
                              `update_time` datetime COMMENT '更新时间',
@@ -388,9 +391,31 @@ CREATE TABLE `sys_user`  (
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 'root', '有来技术', 0, '$2a$10$xVWsNOhHrCxh5UbpCE7/HuJ.PAOKcYAqRxD2CO2nVnJS.IAXkr5aq', NULL, 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif', '18812345677', 1, 'youlaitech@163.com', now(), NULL, now(), NULL, 0,NULL);
-INSERT INTO `sys_user` VALUES (2, 'admin', '系统管理员', 1, '$2a$10$xVWsNOhHrCxh5UbpCE7/HuJ.PAOKcYAqRxD2CO2nVnJS.IAXkr5aq', 1, 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif', '18812345678', 1, 'youlaitech@163.com', now(), NULL, now(), NULL, 0,NULL);
-INSERT INTO `sys_user` VALUES (3, 'test', '测试小用户', 1, '$2a$10$xVWsNOhHrCxh5UbpCE7/HuJ.PAOKcYAqRxD2CO2nVnJS.IAXkr5aq', 3, 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif', '18812345679', 1, 'youlaitech@163.com', now(), NULL, now(), NULL, 0,NULL);
+INSERT INTO `sys_user` VALUES (1, 'root', '有来技术', 0, '$2a$10$xVWsNOhHrCxh5UbpCE7/HuJ.PAOKcYAqRxD2CO2nVnJS.IAXkr5aq', NULL, 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif', '18812345677', 1, 'youlaitech@163.com', 1200.00, now(), 120.00, now(), NULL, now(), NULL, 0,NULL);
+INSERT INTO `sys_user` VALUES (2, 'admin', '系统管理员', 1, '$2a$10$xVWsNOhHrCxh5UbpCE7/HuJ.PAOKcYAqRxD2CO2nVnJS.IAXkr5aq', 1, 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif', '18812345678', 1, 'youlaitech@163.com', 800.00, date_sub(now(), interval 1 day), 66.80, now(), NULL, now(), NULL, 0,NULL);
+INSERT INTO `sys_user` VALUES (3, 'test', '测试小用户', 1, '$2a$10$xVWsNOhHrCxh5UbpCE7/HuJ.PAOKcYAqRxD2CO2nVnJS.IAXkr5aq', 3, 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif', '18812345679', 1, 'youlaitech@163.com', 350.50, date_sub(now(), interval 2 day), 35.00, now(), NULL, now(), NULL, 0,NULL);
+
+-- ----------------------------
+-- Table structure for sys_user_consumption
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_user_consumption`;
+CREATE TABLE `sys_user_consumption` (
+                                       `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+                                       `user_id` bigint NOT NULL COMMENT '用户ID',
+                                       `consume_amount` decimal(12,2) NOT NULL COMMENT '消费金额',
+                                       `consume_time` datetime NOT NULL COMMENT '消费时间',
+                                       `description` varchar(255) DEFAULT NULL COMMENT '消费备注',
+                                       `balance_after` decimal(12,2) DEFAULT NULL COMMENT '消费后的余额',
+                                       PRIMARY KEY (`id`) USING BTREE,
+                                       KEY `idx_user` (`user_id`)
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COMMENT = '用户消费记录表';
+
+-- ----------------------------
+-- Records of sys_user_consumption
+-- ----------------------------
+INSERT INTO `sys_user_consumption`(`user_id`, `consume_amount`, `consume_time`, `description`, `balance_after`) VALUES (1, 120.00, now(), '日常采购', 1200.00);
+INSERT INTO `sys_user_consumption`(`user_id`, `consume_amount`, `consume_time`, `description`, `balance_after`) VALUES (2, 66.80, date_sub(now(), interval 1 day), '办公用品采购', 800.00);
+INSERT INTO `sys_user_consumption`(`user_id`, `consume_amount`, `consume_time`, `description`, `balance_after`) VALUES (3, 35.00, date_sub(now(), interval 2 day), '测试消费记录', 350.50);
 
 -- ----------------------------
 -- Table structure for sys_user_role

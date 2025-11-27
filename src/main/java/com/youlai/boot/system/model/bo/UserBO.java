@@ -2,6 +2,7 @@ package com.youlai.boot.system.model.bo;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -47,6 +48,21 @@ public class UserBO {
      * 邮箱
      */
     private String email;
+
+    /**
+     * 账户余额
+     */
+    private BigDecimal balance;
+
+    /**
+     * 最近消费时间
+     */
+    private LocalDateTime lastConsumptionTime;
+
+    /**
+     * 最近消费金额
+     */
+    private BigDecimal lastConsumptionAmount;
 
     /**
      * 状态: 1->启用;0->禁用

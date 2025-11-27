@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -36,6 +37,16 @@ public class UserPageVO {
 
     @Schema(description="用户邮箱")
     private String email;
+
+    @Schema(description = "账户余额")
+    private BigDecimal balance;
+
+    @Schema(description = "最近消费时间")
+    @JsonFormat(pattern = "yyyy/MM/dd HH:mm")
+    private LocalDateTime lastConsumptionTime;
+
+    @Schema(description = "最近消费金额")
+    private BigDecimal lastConsumptionAmount;
 
     @Schema(description="用户状态(1:启用;0:禁用)")
     private Integer status;
