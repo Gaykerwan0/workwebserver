@@ -5,6 +5,9 @@ import com.youlai.boot.common.base.BaseEntity;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 /**
  * 用户实体
  */
@@ -57,6 +60,21 @@ public class User extends BaseEntity {
      * 用户邮箱
      */
     private String email;
+
+    /**
+     * 账户余额
+     */
+    private BigDecimal balance;
+
+    /**
+     * 最近消费时间
+     */
+    private LocalDateTime lastConsumptionTime;
+
+    /**
+     * 最近消费金额
+     */
+    private BigDecimal lastConsumptionAmount;
 
     /**
      * 创建人 ID
